@@ -1,0 +1,166 @@
+/* 디자인 전 기본 양식 (와이어프레임)
+   - 콘텐츠 기준 폭: 390px (Figma 프레임 폭)
+   - 데스크톱에서는 최대 430px 폭의 모바일 컬럼을 가운데 고정 */
+:root {
+  --app-max: 430px;
+  --pad: 24px;
+  --line: #ddd;
+  --text: #222;
+  --sub: #777;
+  --bg-outside: #eee;
+  --bg-app: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg-outside);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.app {
+  width: 100%;
+  max-width: var(--app-max);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg-app);
+  overflow-x: hidden;
+}
+
+@media (min-width: 431px) {
+  .app { box-shadow: 0 0 0 1px var(--line); }
+}
+
+.section {
+  padding: 64px var(--pad);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  letter-spacing: 0.1em;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f3f3;
+  border: 1px dashed #bbb;
+  color: #999;
+  font-size: 13px;
+}
+
+/* 커버 */
+.cover { padding-top: 0; }
+.cover-photo {
+  margin: 0 calc(var(--pad) * -1) 32px;
+  aspect-ratio: 3 / 4;
+  border-left: 0;
+  border-right: 0;
+}
+.cover-date { color: var(--sub); letter-spacing: 0.2em; font-size: 13px; }
+.cover-names { font-size: 24px; font-weight: 600; margin: 12px 0; }
+.cover-names .amp { color: var(--sub); font-weight: 400; margin: 0 6px; }
+.cover-place { color: var(--sub); font-size: 14px; }
+
+/* 인사말 */
+.greeting-text { margin-bottom: 32px; }
+.parents p { margin: 4px 0; }
+.parents span { color: var(--sub); }
+
+/* 달력 */
+.date-text { margin-bottom: 24px; }
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px 0;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.calendar .cal-head { color: var(--sub); font-size: 12px; padding-bottom: 8px; }
+.calendar .cal-day { height: 36px; line-height: 36px; }
+.calendar .sun { color: #c44; }
+.calendar .is-wedding {
+  width: 36px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+}
+.dday { margin-top: 20px; color: var(--sub); font-size: 14px; }
+
+/* 갤러리 */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.gallery-grid .placeholder { aspect-ratio: 1 / 1; }
+
+/* 오시는 길 */
+.venue-name { font-size: 17px; font-weight: 600; }
+.venue-addr { color: var(--sub); font-size: 14px; margin-bottom: 16px; }
+.map { aspect-ratio: 4 / 3; margin: 0 calc(var(--pad) * -1); border-left: 0; border-right: 0; }
+.map-links { display: flex; gap: 8px; margin: 16px 0 32px; }
+.map-links .btn { flex: 1; }
+.transport { text-align: left; }
+.transport dt { font-weight: 600; margin-top: 16px; }
+.transport dd { color: var(--sub); font-size: 14px; }
+
+/* 버튼 */
+.btn, .copy {
+  display: inline-block;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 연락하기 */
+.contact-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact ul { list-style: none; }
+.contact li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.contact li span { display: block; margin-bottom: 4px; }
+.contact li a { color: var(--sub); margin: 0 6px; font-size: 13px; }
+
+/* 계좌 */
+.account-group { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 12px; text-align: left; }
+.account-group summary { padding: 14px 16px; cursor: pointer; font-weight: 600; }
+.account-group ul { list-style: none; border-top: 1px solid var(--line); }
+.account-group li {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 16px; font-size: 14px;
+}
+.account-group li + li { border-top: 1px solid #f0f0f0; }
+.copy { padding: 6px 10px; flex-shrink: 0; }
+
+/* 푸터 */
+.footer { border-bottom: 0; }
+.copyright { margin-top: 24px; color: var(--sub); font-size: 12px; }
+
+/* 토스트 */
+.toast {
+  position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%);
+  padding: 10px 18px; border-radius: 20px; background: rgba(0,0,0,.8); color: #fff;
+  font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.toast.show { opacity: 1; }
